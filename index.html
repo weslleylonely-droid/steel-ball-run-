@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Steel Ball Run — Contador</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1b0f2f, #000);
+      color: #f5e9c6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.65);
+      border: 2px solid #caa34d;
+      border-radius: 20px;
+      padding: 30px 20px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 0 30px rgba(202, 163, 77, 0.4);
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    p {
+      opacity: 0.85;
+      margin-bottom: 25px;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .box {
+      background: #111;
+      border: 1px solid #caa34d;
+      border-radius: 12px;
+      padding: 15px 5px;
+    }
+
+    .number {
+      font-size: 1.6em;
+      font-weight: bold;
+      color: #ffd36a;
+    }
+
+    .label {
+      font-size: 0.7em;
+      letter-spacing: 1px;
+      opacity: 0.8;
+      margin-top: 5px;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 0.7em;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>STEEL BALL RUN</h1>
+    <p>Contagem regressiva para o lançamento</p>
+
+    <div class="timer">
+      <div class="box">
+        <div class="number" id="days">0</div>
+        <div class="label">DIAS</div>
+      </div>
+      <div class="box">
+        <div class="number" id="hours">0</div>
+        <div class="label">HORAS</div>
+      </div>
+      <div class="box">
+        <div class="number" id="minutes">0</div>
+        <div class="label">MIN</div>
+      </div>
+      <div class="box">
+        <div class="number" id="seconds">0</div>
+        <div class="label">SEG</div>
+      </div>
+    </div>
+
+    <footer>
+      19 de março — Steel Ball Run
+    </footer>
+  </div>
+
+  <script>
+    const targetDate = new Date("March 19, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) return;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
